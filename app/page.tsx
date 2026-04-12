@@ -1,16 +1,13 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import VehicleCard from "./components/cards/VehicleCard/VehicleCard";
+import Main from "./components/sections/Main/Main";
+import { getVehicle } from "./lib/api";
 
-export default function Home() {
+export default async function Home() {
+  const vehicle = await getVehicle(6);
+
   return (
-    <div className={styles.container}>
-      <h1 className={styles.title}>
-        Welcome to Next.js 14!
-      </h1>
-      <p className={styles.subtitle}>
-        This is a simple starter template to get you up and running quickly.
-      </p>
-
-    </div>
+    <Main>
+      <VehicleCard vehicle={vehicle} />
+    </Main>
   );
 }
