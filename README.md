@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# API Mapping Lab
 
-## Getting Started
+This is a small Next.js learning repo built with TypeScript and the App Router. The goal is to practice a simple but important front-end pattern:
 
-First, run the development server:
+1. Fetch raw data from an API.
+2. Map that raw payload into a UI-friendly model.
+3. Render components from the mapped shape instead of the backend shape.
+
+## What the repo demonstrates
+
+- Server-side data fetching in `app/page.tsx`.
+- A dedicated mapper in `lib/users.ts`.
+- Flattening nested API fields into a simpler object for rendering.
+- Normalizing values such as usernames and website URLs before the UI uses them.
+- A local fallback payload so the learning example still works if the external API is unavailable.
+
+## Run the project
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Key files
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/page.tsx`: fetches data and renders the learning page.
+- `lib/users.ts`: contains the raw API type, mapped UI type, mapper function, and fetch helper.
+- `app/globals.css`: holds the global styling for the demo UI.
 
-## Learn More
+## Mapping idea in one sentence
 
-To learn more about Next.js, take a look at the following resources:
+Instead of letting your components deal with nested backend fields like `address.city` or partial values like `website`, create one mapper function that converts them into clean properties such as `location` and `websiteUrl`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Useful commands
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```
