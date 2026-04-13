@@ -1,5 +1,13 @@
 :root {
   --font-sans: var(--font-geist-sans);
+  --holo-bg: rgba(2, 12, 28, 0.62);
+  --holo-border: rgba(0, 200, 255, 0.18);
+  --holo-border-strong: rgba(0, 200, 255, 0.45);
+  --holo-title: #f0f9ff;
+  --holo-text: #ddeeff;
+  --holo-accent: rgba(0, 200, 255, 0.6);
+  --holo-accent-strong: rgba(0, 220, 255, 1);
+  --holo-shadow: inset 0 1px 0 rgba(0, 220, 255, 0.08), 0 8px 40px rgba(0, 0, 0, 0.55), 0 0 80px rgba(0, 140, 220, 0.07);
 }
 
 html {

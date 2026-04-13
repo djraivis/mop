@@ -11,7 +11,7 @@ export default async function RelatedStarshipsCard({ starshipUrls }: { starshipU
 
     return (
         <section className={styles.card}>
-            <h2 className={styles.heading}>// Related Starships</h2>
+            <h2 className={styles.heading}>{"// Related Starships"}</h2>
 
             {starships.length > 0 ? (
                 <ul className={styles.list}>

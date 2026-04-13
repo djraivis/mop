@@ -6,7 +6,7 @@ export default async function RelatedFilmsCard({ filmUrls }: { filmUrls: string[
 
     return (
         <section className={styles.card}>
-            <h2 className={styles.heading}>// Related Films</h2>
+            <h2 className={styles.heading}>{"// Related Films"}</h2>
 
             {films.length > 0 ? (
                 <ul className={styles.list}>
