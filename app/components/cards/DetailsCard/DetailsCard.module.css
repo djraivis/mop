@@ -1,6 +1,6 @@
 @keyframes holoIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 .container {
@@ -62,6 +62,8 @@
 }
 
 .card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
   position: relative;
   padding: 2rem 2.25rem;
   background: var(--holo-bg);
@@ -70,6 +72,10 @@
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   box-shadow: var(--holo-shadow);
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.15s ease-out;
   animation: holoIn 0.5s ease forwards;
 }
 
@@ -142,4 +148,11 @@
   margin: 0;
   color: var(--holo-text);
   font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transform: none;
+    transition: none;
+  }
 }

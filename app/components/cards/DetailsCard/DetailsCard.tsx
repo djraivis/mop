@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { tiltHandlers } from "../../../lib/tilt";
 import styles from "./DetailsCard.module.css";
 
 type DetailRow = {
@@ -35,7 +38,7 @@ export default function DetailsCard({
             </div>
             {subtitle ? <p className={styles.text}>{subtitle}</p> : null}
 
-            <section className={styles.card}>
+            <section className={styles.card} {...tiltHandlers}>
                 <dl className={styles.metaList}>
                     {rows.map((row) => (
                         <div key={row.label} className={styles.metaRow}>

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { tiltHandlers } from "../../../lib/tilt";
 import styles from "./CategoryCards.module.css";
 
 const CATEGORIES = [
@@ -29,7 +32,7 @@ export default function CategoryCards() {
                     </Link>
                 ))}
             </div>
-            <section className={styles.story} aria-label="About this project">
+            <section className={styles.story} aria-label="About this project" {...tiltHandlers}>
                 <p className={styles.storyLabel}>About this project</p>
                 <p className={styles.storyText}>
                     This project has been a meaningful journey for me. It helped me grow my understanding of TypeScript
