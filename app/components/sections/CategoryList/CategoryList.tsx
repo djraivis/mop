@@ -13,6 +13,10 @@ export type CategoryListItem = {
 
 type SortMode = "original" | "asc" | "desc";
 
+function normaliseMeta(value: string): string {
+    return value.toLowerCase() === "none" ? "n/a" : value;
+}
+
 export default function CategoryList({
     heading,
     items,
@@ -76,7 +80,7 @@ export default function CategoryList({
                             style={{ animationDelay: `${i * 0.06}s` }}
                         >
                             <span className={styles.name}>{item.name}</span>
-                            <span className={styles.meta}>{item.meta}</span>
+                            <span className={styles.meta}>{normaliseMeta(item.meta)}</span>
                         </Link>
                     ) : (
                         <div
@@ -85,7 +89,7 @@ export default function CategoryList({
                             style={{ animationDelay: `${i * 0.06}s` }}
                         >
                             <span className={styles.name}>{item.name}</span>
-                            <span className={styles.meta}>{item.meta}</span>
+                            <span className={styles.meta}>{normaliseMeta(item.meta)}</span>
                         </div>
                     )
                 ))}
