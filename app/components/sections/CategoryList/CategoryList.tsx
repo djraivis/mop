@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useMemo, useState } from "react";
 import styles from "./CategoryList.module.css";
 
 export type CategoryListItem = {
@@ -8,6 +11,8 @@ export type CategoryListItem = {
     href?: string
 }
 
+type SortMode = "original" | "asc" | "desc";
+
 export default function CategoryList({
     heading,
     items,
@@ -15,14 +20,54 @@ export default function CategoryList({
     heading: string
     items: CategoryListItem[]
 }) {
+    const [sortMode, setSortMode] = useState<SortMode>("original");
+
+    const sortedItems = useMemo(() => {
+        if (sortMode === "original") {
+            return items;
+        }
+
+        const sorted = [...items].sort((a, b) =>
+            a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" })
+        );
+
+        return sortMode === "asc" ? sorted : sorted.reverse();
+    }, [items, sortMode]);
+
     return (
         <div className={styles.wrapper}>
             <div className={styles.topBar}>
                 <Link href="/" className={styles.back}>← All Categories</Link>
                 <h1 className={styles.heading}>{heading}</h1>
+                <div className={styles.sortControls} aria-label="Sort category items">
+                    <button
+                        type="button"
+                        className={`${styles.sortButton} ${sortMode === "original" ? styles.sortButtonActive : ""}`}
+                        onClick={() => setSortMode("original")}
+                        aria-pressed={sortMode === "original"}
+                    >
+                        ◉ Original
+                    </button>
+                    <button
+                        type="button"
+                        className={`${styles.sortButton} ${sortMode === "asc" ? styles.sortButtonActive : ""}`}
+                        onClick={() => setSortMode("asc")}
+                        aria-pressed={sortMode === "asc"}
+                    >
+                        ↑ Asc
+                    </button>
+                    <button
+                        type="button"
+                        className={`${styles.sortButton} ${sortMode === "desc" ? styles.sortButtonActive : ""}`}
+                        onClick={() => setSortMode("desc")}
+                        aria-pressed={sortMode === "desc"}
+                    >
+                        ↓ Desc
+                    </button>
+                </div>
             </div>
             <div className={styles.grid}>
-                {items.map((item, i) => (
+                {sortedItems.map((item, i) => (
                     item.href ? (
                         <Link
                             key={item.key}
