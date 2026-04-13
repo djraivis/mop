@@ -21,6 +21,8 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  transform-origin: left center;
+  transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
 .breadcrumbLink {
@@ -51,6 +53,16 @@
   color: var(--holo-title);
   letter-spacing: -0.01em;
   line-height: 1.1;
+  transition: transform 0.2s ease;
+}
+
+.leaving .breadcrumb {
+  opacity: 0;
+  transform: translateX(-6px);
+}
+
+.leaving .heading {
+  transform: translateX(-6px);
 }
 
 .text {
