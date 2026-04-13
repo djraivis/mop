@@ -11,6 +11,17 @@
   z-index: 1;
 }
 
+.frame {
+  width: min(100%, 900px);
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+
+.main:not(.topAlign) .frame {
+  align-items: center;
+}
+
 .main[data-resource="films"] {
   --holo-rgb: 255, 208, 92;
   --holo-border: rgba(255, 208, 92, 0.18);
@@ -68,6 +79,10 @@
 .topAlign {
   justify-content: flex-start;
   padding-top: 3rem;
+}
+
+.topAlign .frame {
+  align-items: stretch;
 }
 
 .locked {

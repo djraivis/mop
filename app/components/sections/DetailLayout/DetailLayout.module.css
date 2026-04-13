@@ -2,7 +2,7 @@
     display: flex;
     align-items: flex-start;
     gap: 3rem;
-    width: min(100%, 1120px);
+    width: 100%;
 }
 
 .solo {
@@ -12,6 +12,8 @@
 .main {
     flex: 1;
     min-width: 0;
+    position: sticky;
+    top: 2rem;
 }
 
 .aside {

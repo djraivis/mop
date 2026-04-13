@@ -3,7 +3,7 @@ import Main from "./components/sections/Main/Main";
 
 export default function Home() {
   return (
-    <Main lockToViewport>
+    <Main topAlign>
       <CategoryCards />
     </Main>
   );

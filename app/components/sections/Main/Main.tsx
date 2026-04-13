@@ -18,7 +18,7 @@ export default function Main({
     ].filter(Boolean).join(" ");
     return (
         <main className={classes} data-resource={resource}>
-            {children}
+            <div className={styles.frame}>{children}</div>
         </main>
     );
 }
