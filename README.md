@@ -19,25 +19,79 @@ Beginner-friendly Next.js boilerplate using:
 ## Project Structure
 
 ```text
-app/
-  components/
-    cards/
-      VehicleCard/
-    sections/
-      Footer/
-      Header/
-      Main/
-  lib/
-    api.ts
-    config.ts
-    types/
-      vehicle.ts
-  vehicles/
-    [id]/
-      page.tsx
-  globals.css
-  layout.tsx
-  page.tsx
+.
+├── .env.example
+├── .env.local
+├── .gitignore
+├── README.md
+├── app
+│   ├── components
+│   │   ├── StarField
+│   │   │   ├── StarField.module.css
+│   │   │   └── StarField.tsx
+│   │   ├── cards
+│   │   │   ├── DetailsCard
+│   │   │   ├── RelatedFilmsCard
+│   │   │   ├── RelatedStarshipsCard
+│   │   │   ├── StarshipCard
+│   │   │   └── VehicleCard
+│   │   └── sections
+│   │       ├── CategoryCards
+│   │       ├── CategoryExplorer
+│   │       ├── CategoryList
+│   │       ├── DetailLayout
+│   │       ├── Footer
+│   │       ├── Header
+│   │       └── Main
+│   ├── films
+│   │   ├── [id]
+│   │   │   └── page.tsx
+│   │   └── page.tsx
+│   ├── layout.tsx
+│   ├── lib
+│   │   ├── api.ts
+│   │   ├── config.ts
+│   │   ├── getResourceSubtitle.ts
+│   │   └── types
+│   │       ├── film.ts
+│   │       ├── person.ts
+│   │       ├── planet.ts
+│   │       ├── species.ts
+│   │       ├── starship.ts
+│   │       └── vehicle.ts
+│   ├── page.tsx
+│   ├── people
+│   │   ├── [id]
+│   │   │   └── page.tsx
+│   │   └── page.tsx
+│   ├── planets
+│   │   ├── [id]
+│   │   │   └── page.tsx
+│   │   └── page.tsx
+│   ├── species
+│   │   ├── [id]
+│   │   │   └── page.tsx
+│   │   └── page.tsx
+│   ├── starships
+│   │   ├── [id]
+│   │   │   └── page.tsx
+│   │   ├── page.module.css
+│   │   └── page.tsx
+│   ├── styles
+│   │   └── globals.css
+│   └── vehicles
+│       ├── [id]
+│       │   └── page.tsx
+│       └── page.tsx
+├── eslint.config.mjs
+├── next-env.d.ts
+├── next.config.ts
+├── package-lock.json
+├── package.json
+├── postcss.config.mjs
+├── public
+│   └── favicon.ico
+└── tsconfig.json
 ```
 
 ## Getting Started
