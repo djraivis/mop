@@ -9,6 +9,13 @@
   gap: 0.875rem;
 }
 
+.topBar {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
 .breadcrumb {
   display: flex;
   align-items: center;
@@ -18,30 +25,30 @@
 .breadcrumbLink {
   color: var(--holo-accent);
   text-decoration: none;
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
   transition: color 0.15s;
 }
 
 .breadcrumbLink:hover {
   color: var(--holo-accent-strong);
+  text-decoration: underline;
 }
 
 .breadcrumbSep {
   color: rgba(var(--holo-rgb), 0.3);
-  font-size: 0.7rem;
+  font-size: 0.85rem;
   font-weight: 400;
   user-select: none;
 }
 
 .heading {
   margin: 0;
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-size: clamp(1.25rem, 3vw, 1.875rem);
   font-weight: 700;
   color: var(--holo-title);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   line-height: 1.1;
 }
 

@@ -23,14 +23,16 @@ export default function DetailsCard({
 }) {
     return (
         <div className={styles.container}>
-            {backHref && backLabel ? (
-                <nav className={styles.breadcrumb}>
-                    <Link href="/" className={styles.breadcrumbLink}>← All Categories</Link>
-                    <span className={styles.breadcrumbSep}>/</span>
-                    <Link href={backHref} className={styles.breadcrumbLink}>{backLabel}</Link>
-                </nav>
-            ) : null}
-            <h1 className={styles.heading}>{title}</h1>
+            <div className={styles.topBar}>
+                {backHref && backLabel ? (
+                    <nav className={styles.breadcrumb}>
+                        <Link href="/" className={styles.breadcrumbLink}>← All Categories</Link>
+                        <span className={styles.breadcrumbSep}>/</span>
+                        <Link href={backHref} className={styles.breadcrumbLink}>{backLabel}</Link>
+                    </nav>
+                ) : null}
+                <h1 className={styles.heading}>{title}</h1>
+            </div>
             {subtitle ? <p className={styles.text}>{subtitle}</p> : null}
 
             <section className={styles.card}>
