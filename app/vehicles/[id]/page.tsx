@@ -25,13 +25,11 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
                         rows={[
                             { label: "Model", value: vehicle.model },
                             { label: "Manufacturer", value: vehicle.manufacturer },
-                            { label: "Cost", value: vehicle.cost_in_credits },
+                            { label: "Cost in credits", value: vehicle.cost_in_credits },
                             { label: "Length", value: vehicle.length },
-                            { label: "Max Speed", value: vehicle.max_atmosphering_speed },
-                            { label: "Class", value: vehicle.vehicle_class },
                             { label: "Crew", value: vehicle.crew },
                             { label: "Passengers", value: vehicle.passengers },
-                            { label: "Cargo", value: vehicle.cargo_capacity },
+                            { label: "Cargo capacity", value: vehicle.cargo_capacity },
                         ]}
                     />
                 }

@@ -25,18 +25,11 @@ export default async function StarshipPage({ params }: StarshipPageProps) {
                         rows={[
                             { label: "Model", value: starship.model },
                             { label: "Manufacturer", value: starship.manufacturer },
-                            { label: "Cost", value: starship.cost_in_credits },
+                            { label: "Cost in credits", value: starship.cost_in_credits },
                             { label: "Length", value: starship.length },
-                            { label: "Max Speed", value: starship.max_atmosphering_speed },
-                            { label: "Class", value: starship.starship_class },
-                            { label: "Hyperdrive", value: starship.hyperdrive_rating },
-                            { label: "MGLT", value: starship.MGLT },
                             { label: "Crew", value: starship.crew },
                             { label: "Passengers", value: starship.passengers },
-                            { label: "Cargo", value: starship.cargo_capacity },
-                            { label: "Consumables", value: starship.consumables },
-                            { label: "Created", value: starship.created },
-                            { label: "Edited", value: starship.edited },
+                            { label: "Cargo capacity", value: starship.cargo_capacity },
                         ]}
                     />
                 }
