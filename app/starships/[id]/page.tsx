@@ -5,13 +5,6 @@ import Main from "../../components/sections/Main/Main";
 import { getStarship } from "../../lib/api";
 import { getResourceBackLabel, getResourceListHref, getResourceSubtitle } from "../../lib/getResourceSubtitle";
 
-function formatDate(date: string) {
-    return new Intl.DateTimeFormat("en-GB", {
-        dateStyle: "medium",
-        timeStyle: "short",
-    }).format(new Date(date));
-}
-
 type StarshipPageProps = {
     params: Promise<{ id: string }>;
 };
@@ -42,8 +35,8 @@ export default async function StarshipPage({ params }: StarshipPageProps) {
                             { label: "Passengers", value: starship.passengers },
                             { label: "Cargo", value: starship.cargo_capacity },
                             { label: "Consumables", value: starship.consumables },
-                            { label: "Created", value: formatDate(starship.created) },
-                            { label: "Edited", value: formatDate(starship.edited) },
+                            { label: "Created", value: starship.created },
+                            { label: "Edited", value: starship.edited },
                         ]}
                     />
                 }
