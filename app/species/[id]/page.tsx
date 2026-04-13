@@ -14,7 +14,7 @@ export default async function SpeciesPage({ params }: SpeciesPageProps) {
     const species = await getSpeciesById(Number(id));
 
     return (
-        <Main topAlign resource="species">
+        <Main topAlign lockToViewport resource="species">
             <DetailLayout
                 main={
                     <DetailsCard

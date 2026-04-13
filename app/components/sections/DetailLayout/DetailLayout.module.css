@@ -3,6 +3,7 @@
     align-items: flex-start;
     gap: 1.875rem;
     width: 100%;
+    min-height: calc(100vh - 6rem);
 }
 
 .solo {
@@ -14,6 +15,7 @@
     min-width: 0;
     position: sticky;
     top: 2rem;
+    align-self: flex-start;
 }
 
 .aside {
@@ -21,7 +23,8 @@
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    min-height: 0;
+    max-height: calc(100vh - 12rem);
     padding-top: 2.75rem;
 }
 
@@ -29,10 +32,16 @@
     .layout {
         flex-direction: column;
         gap: 2rem;
+        min-height: auto;
+    }
+
+    .main {
+        position: static;
     }
 
     .aside {
         width: 100%;
+        max-height: none;
         padding-top: 0;
     }
 }

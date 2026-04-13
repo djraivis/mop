@@ -34,12 +34,25 @@
     }
 }
 
+@keyframes sceneDrift {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -5px, 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
 .scene {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 0;
+    z-index: -1;
     overflow: hidden;
+    animation: sceneDrift 70s ease-in-out infinite;
 }
 
 .auroraLayer {
@@ -136,6 +149,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .scene,
     .aurora,
     .horizon,
     .orbFloat {

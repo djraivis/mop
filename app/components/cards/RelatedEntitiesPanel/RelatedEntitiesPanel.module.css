@@ -6,6 +6,8 @@
 .panel {
   display: flex;
   flex-direction: column;
+  min-height: 0;
+  height: 100%;
   padding-left: 1.125rem;
   border-left: 1px solid rgba(var(--holo-rgb), 0.2);
   animation: termIn 0.45s ease 0.2s both;
@@ -25,6 +27,28 @@
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--holo-rgb), 0.24) transparent;
+}
+
+.groups::-webkit-scrollbar {
+  width: 8px;
+}
+
+.groups::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.groups::-webkit-scrollbar-thumb {
+  background: rgba(var(--holo-rgb), 0.2);
+  border-radius: 999px;
+}
+
+.groups::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--holo-rgb), 0.32);
 }
 
 .group {
@@ -92,4 +116,15 @@
   font-size: 0.75rem;
   font-family: var(--font-geist-mono), "Courier New", monospace;
   font-style: italic;
+}
+
+@media (max-width: 820px) {
+  .panel {
+    height: auto;
+  }
+
+  .groups {
+    overflow-y: visible;
+    padding-right: 0;
+  }
 }

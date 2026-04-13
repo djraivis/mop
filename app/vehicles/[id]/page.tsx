@@ -14,7 +14,7 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
     const vehicle = await getVehicle(Number(id));
 
     return (
-        <Main topAlign resource="vehicles">
+        <Main topAlign lockToViewport resource="vehicles">
             <DetailLayout
                 main={
                     <DetailsCard

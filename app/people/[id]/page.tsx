@@ -14,7 +14,7 @@ export default async function PersonPage({ params }: PersonPageProps) {
     const person = await getPerson(Number(id));
 
     return (
-        <Main topAlign resource="people">
+        <Main topAlign lockToViewport resource="people">
             <DetailLayout
                 main={
                     <DetailsCard

@@ -9,6 +9,7 @@
   padding: 2rem;
   position: relative;
   z-index: 1;
+  isolation: isolate;
 }
 
 .frame {
@@ -88,4 +89,11 @@
 .locked {
   height: 100vh;
   overflow: hidden;
+}
+
+@media (max-width: 820px) {
+  .locked {
+    height: auto;
+    overflow: visible;
+  }
 }
