@@ -1,128 +1,51 @@
-# Next.js Atomic Boilerplate
+# Star Wars Explorer
 
-Beginner-friendly Next.js boilerplate using:
+A polished Star Wars data explorer built with Next.js, TypeScript, and CSS Modules.
 
-- App Router
-- TypeScript
-- CSS Modules
-- Simple section-based component structure
-- Reusable API + types + config layering
+The app uses the Star Wars API to present films, people, planets, species, starships, and vehicles through a consistent list-and-detail experience with an atmospheric sci-fi visual style.
+
+## Features
+
+- immersive landing page with category entry points
+- sortable list views for all main Star Wars resources
+- detail pages with related entities
+- responsive layout for desktop and mobile
+- reusable API layer and shared TypeScript types
+- subtle holographic styling, stars, aurora, and depth effects
 
 ## Tech Stack
 
 - Next.js 16
 - React 19
 - TypeScript
-- ESLint
 - CSS Modules
-
-## Project Structure
-
-```text
-.
-├── .env.example
-├── .env.local
-├── .gitignore
-├── README.md
-├── app
-│   ├── components
-│   │   ├── StarField
-│   │   │   ├── StarField.module.css
-│   │   │   └── StarField.tsx
-│   │   ├── cards
-│   │   │   ├── DetailsCard
-│   │   │   ├── RelatedFilmsCard
-│   │   │   ├── RelatedStarshipsCard
-│   │   │   ├── StarshipCard
-│   │   │   └── VehicleCard
-│   │   └── sections
-│   │       ├── CategoryCards
-│   │       ├── CategoryExplorer
-│   │       ├── CategoryList
-│   │       ├── DetailLayout
-│   │       ├── Footer
-│   │       ├── Header
-│   │       └── Main
-│   ├── films
-│   │   ├── [id]
-│   │   │   └── page.tsx
-│   │   └── page.tsx
-│   ├── layout.tsx
-│   ├── lib
-│   │   ├── api.ts
-│   │   ├── config.ts
-│   │   ├── getResourceSubtitle.ts
-│   │   └── types
-│   │       ├── film.ts
-│   │       ├── person.ts
-│   │       ├── planet.ts
-│   │       ├── species.ts
-│   │       ├── starship.ts
-│   │       └── vehicle.ts
-│   ├── page.tsx
-│   ├── people
-│   │   ├── [id]
-│   │   │   └── page.tsx
-│   │   └── page.tsx
-│   ├── planets
-│   │   ├── [id]
-│   │   │   └── page.tsx
-│   │   └── page.tsx
-│   ├── species
-│   │   ├── [id]
-│   │   │   └── page.tsx
-│   │   └── page.tsx
-│   ├── starships
-│   │   ├── [id]
-│   │   │   └── page.tsx
-│   │   ├── page.module.css
-│   │   └── page.tsx
-│   ├── styles
-│   │   └── globals.css
-│   └── vehicles
-│       ├── [id]
-│       │   └── page.tsx
-│       └── page.tsx
-├── eslint.config.mjs
-├── next-env.d.ts
-├── next.config.ts
-├── package-lock.json
-├── package.json
-├── postcss.config.mjs
-├── public
-│   └── favicon.ico
-└── tsconfig.json
-```
+- ESLint
 
 ## Getting Started
 
-1. Install dependencies:
+1. Install dependencies
 
 ```bash
 npm install
 ```
 
-2. Create your local environment file:
-
-```bash
-cp .env.example .env.local
-```
-
-3. Run the app:
+2. Start the development server
 
 ```bash
 npm run dev
 ```
 
-4. Open:
+3. Open the app
 
 ```text
 http://localhost:3000
 ```
 
-## Environment Variables
+## Optional Environment Variables
 
-Set in `.env.local`:
+The project works out of the box, but you can override the API configuration with a local environment file.
+
+Create a file named `.env.local` and add:
 
 ```env
 NEXT_PUBLIC_API_URL=https://swapi.info/api
@@ -131,138 +54,76 @@ NEXT_PUBLIC_CACHE_MODE=no-store
 
 ## Available Scripts
 
-- `npm run dev` - start development server
-- `npm run build` - production build
-- `npm run start` - run production server
-- `npm run lint` - run ESLint
-
-## Routes
-
-- `/` - Home page, renders a vehicle card
-- `/vehicles/[id]` - Dynamic vehicle page (example: `/vehicles/4`)
-
-## Design Rules in This Boilerplate
-
-- Keep presentational UI in components
-- Keep API logic in `app/lib/api.ts`
-- Keep constants in `app/lib/config.ts`
-- Keep shared types in `app/lib/types/`
-- Keep each styled component co-located with its CSS module
-
-## Why This Boilerplate
-
-- Easy to understand for beginners
-- Scales cleanly as features grow
-- Encourages reusable, testable components
-- Keeps concerns separated from day one
-
-## How To Add A New Feature
-
-1. Define or extend types in `app/lib/types/`.
-2. Add API function(s) in `app/lib/api.ts`.
-3. Add reusable UI building blocks in `app/components/sections/`.
-
-4. Compose feature UI in a route page (`app/page.tsx` or `app/your-route/page.tsx`).
-5. Add or update CSS Modules next to each component.
-6. Run `npm run lint` and verify the route in the browser.
-
-Quick checklist:
-
-- Type added/updated
-- API call added
-- UI component(s) created
-- Route wired
-- Styles added
-- Lint passes
-
-## Example: Add A Starship Card
-
-1. Add a new type file:
-
-- `app/lib/types/starship.ts`
-
-2. Add an API helper in `app/lib/api.ts`:
-
-```ts
-export async function getStarship(id: number): Promise<Starship> {
-  const response = await fetch(`${API_BASE_URL}/starships/${id}`, {
-    cache: FETCH_CACHE,
-  })
-  return response.json()
-}
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
 ```
 
-3. Create UI components:
+## Main Routes
 
-- `app/components/cards/StarshipCard.tsx`
-- optional helper components if needed
+- `/` — homepage
+- `/films` — films list
+- `/people` — people list
+- `/planets` — planets list
+- `/species` — species list
+- `/starships` — starships list
+- `/vehicles` — vehicles list
 
-4. Add route page:
+Each list item links to a detail page with related entities.
 
-- `app/starships/[id]/page.tsx`
+## Project Structure
 
-5. Wire the route page:
-
-```tsx
-import { getStarship } from "../../lib/api"
-import StarshipCard from "../../components/cards/StarshipCard"
-
-type StarshipPageProps = {
-  params: Promise<{ id: string }>
-}
-
-export default async function StarshipPage({ params }: StarshipPageProps) {
-  const { id } = await params
-  const starship = await getStarship(Number(id))
-
-  return <StarshipCard starship={starship} />
-}
+```text
+app/
+├── components/
+│   ├── StarField/
+│   ├── PlanetOrnaments/
+│   ├── cards/
+│   └── sections/
+├── films/
+├── people/
+├── planets/
+├── species/
+├── starships/
+├── vehicles/
+├── lib/
+│   ├── api.ts
+│   ├── config.ts
+│   └── types/
+├── styles/
+└── page.tsx
 ```
 
-6. Run `npm run lint` and test:
+## Implementation Notes
 
-- `/starships/9`
+- API fetching lives in `app/lib/api.ts`
+- shared configuration lives in `app/lib/config.ts`
+- resource typing lives in `app/lib/types/`
+- UI is split into reusable cards and section components
+- styling is co-located with CSS Modules
 
-## Example: Add A Starships List Page
+## Design Goals
 
-1. Add a list API helper in `app/lib/api.ts`:
+This project focuses on:
 
-```ts
-export async function getStarships(): Promise<Starship[]> {
-  const response = await fetch(`${API_BASE_URL}/starships`, {
-    cache: FETCH_CACHE,
-  })
-  return response.json()
-}
-```
+- clean information hierarchy
+- consistent spacing and layout across pages
+- lightweight but polished interactions
+- a cinematic Star Wars-inspired look without making the UI busy
 
-2. Add a list route page:
+## Future Improvements
 
-- `app/starships/page.tsx`
+Possible next steps include:
 
-3. Wire the list page:
+- search and filter across resources
+- loading and error states polish
+- unit or integration tests
+- deployment configuration
 
-```tsx
-import { getStarships } from "../lib/api"
-import StarshipCard from "../components/cards/StarshipCard"
+## Data Source
 
-export default async function StarshipsPage() {
-  const starships = await getStarships()
+Star Wars data is provided by the Star Wars API:
 
-  return (
-    <div>
-      {starships.map((starship) => (
-        <StarshipCard key={starship.name} starship={starship} />
-      ))}
-    </div>
-  )
-}
-```
-
-4. Optional next step:
-
-- Create a dedicated `StarshipList` section to keep page files thin.
-
-5. Run `npm run lint` and test:
-
-- `/starships`
+- https://swapi.info

@@ -35,16 +35,15 @@ export default function CategoryCards() {
             <section className={styles.story} aria-label="About this project" {...tiltHandlers}>
                 <p className={styles.storyLabel}>About this project</p>
                 <p className={styles.storyText}>
-                    This project has been a meaningful journey for me. It helped me grow my understanding of TypeScript
-                    and Next.js, while also enjoying the creative side of building something with care and intention.
+                    This project has been a meaningful journey for me. It strengthened my understanding of TypeScript
+                    and Next.js while allowing me to enjoy the creative side of building.
                 </p>
                 <p className={styles.storyText}>
-                    I naturally enjoy exploring how things work behind the scenes — often spending quiet evenings
-                    learning, refining, and improving. Coming from a background in music and sport, I value rhythm,
-                    discipline, and creativity, which I try to bring into my work.
+                    I enjoy exploring how things work behind the scenes—learning, refining, and improving. With a
+                    background in music and sport, I bring rhythm, discipline, and creativity into my work.
                 </p>
                 <p className={styles.storyText}>
-                    More than anything, this project reflects my curiosity, my commitment to craft, and where I want to go next.
+                    Above all, this project reflects my curiosity, dedication to craft, and where I aim to grow next.
                 </p>
             </section>
         </div>
