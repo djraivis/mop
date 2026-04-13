@@ -23,10 +23,10 @@
 }
 
 .breadcrumbLink {
-  color: var(--holo-accent);
+  color: rgba(var(--holo-rgb), 0.82);
   text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
   white-space: nowrap;
   transition: color 0.15s;
 }
@@ -37,7 +37,7 @@
 }
 
 .breadcrumbSep {
-  color: rgba(var(--holo-rgb), 0.3);
+  color: rgba(var(--holo-rgb), 0.44);
   font-size: 0.85rem;
   font-weight: 400;
   user-select: none;
@@ -132,9 +132,9 @@
 .metaRow dt {
   font-size: 0.67rem;
   font-weight: 600;
-  color: rgba(var(--holo-rgb), 0.58);
+  color: rgba(var(--holo-rgb), 0.5);
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.07em;
 }
 
 .metaRow dd {
