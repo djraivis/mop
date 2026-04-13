@@ -20,6 +20,7 @@ export default function CategoryCards() {
                         key={cat.key}
                         href={cat.href}
                         className={styles.card}
+                        data-resource={cat.key}
                         style={{ animationDelay: `${i * 0.1}s` }}
                     >
                         <span className={styles.label}>{cat.label}</span>

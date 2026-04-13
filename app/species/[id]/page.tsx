@@ -14,7 +14,7 @@ export default async function SpeciesPage({ params }: SpeciesPageProps) {
     const species = await getSpeciesById(Number(id));
 
     return (
-        <Main topAlign>
+        <Main topAlign resource="species">
             <DetailLayout
                 main={
                     <DetailsCard

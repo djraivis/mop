@@ -16,7 +16,7 @@ export default async function PeoplePage() {
     }));
 
     return (
-        <Main topAlign>
+        <Main topAlign resource="people">
             <CategoryList heading="People" items={items} />
         </Main>
     );

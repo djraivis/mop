@@ -14,7 +14,7 @@ export default async function FilmPage({ params }: FilmPageProps) {
     const film = await getFilm(Number(id));
 
     return (
-        <Main topAlign>
+        <Main topAlign resource="films">
             <DetailLayout
                 main={
                     <DetailsCard

@@ -4,10 +4,12 @@ export default function Main({
     children,
     lockToViewport = false,
     topAlign = false,
+    resource,
 }: {
     children: React.ReactNode;
     lockToViewport?: boolean;
     topAlign?: boolean;
+    resource?: "films" | "people" | "planets" | "species" | "starships" | "vehicles";
 }) {
     const classes = [
         styles.main,
@@ -15,7 +17,7 @@ export default function Main({
         topAlign ? styles.topAlign : "",
     ].filter(Boolean).join(" ");
     return (
-        <main className={classes}>
+        <main className={classes} data-resource={resource}>
             {children}
         </main>
     );

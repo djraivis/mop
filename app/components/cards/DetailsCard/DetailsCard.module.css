@@ -30,7 +30,7 @@
 }
 
 .breadcrumbSep {
-  color: rgba(0, 200, 255, 0.3);
+  color: rgba(var(--holo-rgb), 0.3);
   font-size: 0.7rem;
   font-weight: 400;
   user-select: none;
@@ -48,7 +48,7 @@
 .text {
   margin: 0;
   font-size: 0.68rem;
-  color: rgba(0, 200, 255, 0.45);
+  color: rgba(var(--holo-rgb), 0.45);
   text-transform: uppercase;
   letter-spacing: 0.14em;
 }
@@ -115,7 +115,7 @@
   margin: 0;
   align-items: baseline;
   padding: 0.5rem 0;
-  border-bottom: 1px solid rgba(0, 200, 255, 0.06);
+  border-bottom: 1px solid rgba(var(--holo-rgb), 0.06);
 }
 
 .metaRow:last-child {
@@ -125,7 +125,7 @@
 .metaRow dt {
   font-size: 0.67rem;
   font-weight: 600;
-  color: rgba(0, 200, 255, 0.58);
+  color: rgba(var(--holo-rgb), 0.58);
   text-transform: uppercase;
   letter-spacing: 0.09em;
 }

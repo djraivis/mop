@@ -14,7 +14,7 @@ export default async function StarshipPage({ params }: StarshipPageProps) {
     const starship = await getStarship(Number(id));
 
     return (
-        <Main topAlign>
+        <Main topAlign resource="starships">
             <DetailLayout
                 main={
                     <StarshipCard

@@ -1,5 +1,6 @@
 :root {
   --font-sans: var(--font-geist-sans);
+  --holo-rgb: 0, 200, 255;
   --holo-bg: rgba(2, 12, 28, 0.62);
   --holo-border: rgba(0, 200, 255, 0.18);
   --holo-border-strong: rgba(0, 200, 255, 0.45);

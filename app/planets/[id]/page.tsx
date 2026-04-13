@@ -14,7 +14,7 @@ export default async function PlanetPage({ params }: PlanetPageProps) {
     const planet = await getPlanet(Number(id));
 
     return (
-        <Main topAlign>
+        <Main topAlign resource="planets">
             <DetailLayout
                 main={
                     <DetailsCard

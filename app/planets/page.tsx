@@ -16,7 +16,7 @@ export default async function PlanetsPage() {
     }));
 
     return (
-        <Main topAlign>
+        <Main topAlign resource="planets">
             <CategoryList heading="Planets" items={items} />
         </Main>
     );

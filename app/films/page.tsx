@@ -16,7 +16,7 @@ export default async function FilmsPage() {
     }));
 
     return (
-        <Main topAlign>
+        <Main topAlign resource="films">
             <CategoryList heading="Films" items={items} />
         </Main>
     );

@@ -7,6 +7,37 @@ type RelatedGroupInput = {
     urls: string[];
 };
 
+type ResourceKey = "films" | "people" | "planets" | "species" | "starships" | "vehicles";
+
+const FALLBACK_RGB = "0, 255, 140";
+
+const resourceRgbMap: Record<ResourceKey, string> = {
+    films: "255, 208, 92",
+    people: "90, 224, 255",
+    planets: "157, 255, 132",
+    species: "255, 143, 219",
+    starships: "150, 170, 255",
+    vehicles: "255, 166, 102",
+};
+
+function resourceFromTitle(title: string): ResourceKey | null {
+    const normalized = title.trim().toLowerCase();
+
+    if (normalized === "characters") {
+        return "people";
+    }
+
+    if (normalized === "homeworld") {
+        return "planets";
+    }
+
+    if (normalized in resourceRgbMap) {
+        return normalized as ResourceKey;
+    }
+
+    return null;
+}
+
 function getDetailHref(url: string) {
     const segments = url.split("/").filter(Boolean);
     const resource = segments.at(-2);
@@ -27,10 +58,19 @@ export default async function RelatedEntitiesPanel({
     groups: RelatedGroupInput[];
 }) {
     const groupResults = await Promise.all(
-        groups.map(async (group) => ({
-            title: group.title,
-            items: group.urls.length > 0 ? await getRelatedEntitiesByUrls(group.urls) : [],
-        })),
+        groups.map(async (group) => {
+            try {
+                return {
+                    title: group.title,
+                    items: group.urls.length > 0 ? await getRelatedEntitiesByUrls(group.urls) : [],
+                };
+            } catch {
+                return {
+                    title: group.title,
+                    items: [],
+                };
+            }
+        }),
     );
 
     const visibleGroups = groupResults.filter((group) => group.items.length > 0);
@@ -44,7 +84,15 @@ export default async function RelatedEntitiesPanel({
             ) : (
                 <div className={styles.groups}>
                     {visibleGroups.map((group) => (
-                        <section key={group.title} className={styles.group}>
+                        <section
+                            key={group.title}
+                            className={styles.group}
+                            style={{
+                                ["--entity-rgb" as string]: resourceRgbMap[
+                                    (group.items[0]?.resource as ResourceKey) ?? resourceFromTitle(group.title) ?? "people"
+                                ] ?? FALLBACK_RGB,
+                            }}
+                        >
                             <h3 className={styles.groupTitle}>{group.title}</h3>
                             <ul className={styles.list}>
                                 {group.items.map((item) => (

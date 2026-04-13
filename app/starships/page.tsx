@@ -16,7 +16,7 @@ export default async function StarshipsPage() {
     }));
 
     return (
-        <Main topAlign>
+        <Main topAlign resource="starships">
             <CategoryList heading="Starships" items={items} />
         </Main>
     );

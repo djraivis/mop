@@ -11,6 +11,60 @@
   z-index: 1;
 }
 
+.main[data-resource="films"] {
+  --holo-rgb: 255, 208, 92;
+  --holo-border: rgba(255, 208, 92, 0.18);
+  --holo-border-strong: rgba(255, 208, 92, 0.45);
+  --holo-accent: rgba(255, 208, 92, 0.6);
+  --holo-accent-strong: rgba(255, 224, 128, 1);
+  --holo-shadow: inset 0 1px 0 rgba(255, 208, 92, 0.08), 0 8px 40px rgba(0, 0, 0, 0.55), 0 0 80px rgba(255, 208, 92, 0.1);
+}
+
+.main[data-resource="people"] {
+  --holo-rgb: 90, 224, 255;
+  --holo-border: rgba(90, 224, 255, 0.18);
+  --holo-border-strong: rgba(90, 224, 255, 0.45);
+  --holo-accent: rgba(90, 224, 255, 0.6);
+  --holo-accent-strong: rgba(120, 232, 255, 1);
+  --holo-shadow: inset 0 1px 0 rgba(90, 224, 255, 0.08), 0 8px 40px rgba(0, 0, 0, 0.55), 0 0 80px rgba(90, 224, 255, 0.1);
+}
+
+.main[data-resource="planets"] {
+  --holo-rgb: 157, 255, 132;
+  --holo-border: rgba(157, 255, 132, 0.18);
+  --holo-border-strong: rgba(157, 255, 132, 0.45);
+  --holo-accent: rgba(157, 255, 132, 0.6);
+  --holo-accent-strong: rgba(184, 255, 164, 1);
+  --holo-shadow: inset 0 1px 0 rgba(157, 255, 132, 0.08), 0 8px 40px rgba(0, 0, 0, 0.55), 0 0 80px rgba(157, 255, 132, 0.1);
+}
+
+.main[data-resource="species"] {
+  --holo-rgb: 255, 143, 219;
+  --holo-border: rgba(255, 143, 219, 0.18);
+  --holo-border-strong: rgba(255, 143, 219, 0.45);
+  --holo-accent: rgba(255, 143, 219, 0.6);
+  --holo-accent-strong: rgba(255, 173, 230, 1);
+  --holo-shadow: inset 0 1px 0 rgba(255, 143, 219, 0.08), 0 8px 40px rgba(0, 0, 0, 0.55), 0 0 80px rgba(255, 143, 219, 0.1);
+}
+
+.main[data-resource="starships"] {
+  --holo-rgb: 150, 170, 255;
+  --holo-border: rgba(150, 170, 255, 0.18);
+  --holo-border-strong: rgba(150, 170, 255, 0.45);
+  --holo-accent: rgba(150, 170, 255, 0.6);
+  --holo-accent-strong: rgba(176, 192, 255, 1);
+  --holo-shadow: inset 0 1px 0 rgba(150, 170, 255, 0.08), 0 8px 40px rgba(0, 0, 0, 0.55), 0 0 80px rgba(150, 170, 255, 0.1);
+}
+
+.main[data-resource="vehicles"] {
+  --holo-rgb: 255, 166, 102;
+  --holo-border: rgba(255, 166, 102, 0.18);
+  --holo-border-strong: rgba(255, 166, 102, 0.45);
+  --holo-accent: rgba(255, 166, 102, 0.6);
+  --holo-accent-strong: rgba(255, 190, 138, 1);
+  --holo-shadow: inset 0 1px 0 rgba(255, 166, 102, 0.08), 0 8px 40px rgba(0, 0, 0, 0.55), 0 0 80px rgba(255, 166, 102, 0.1);
+}
+
 .topAlign {
   justify-content: flex-start;
   padding-top: 3rem;

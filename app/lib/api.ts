@@ -38,6 +38,20 @@ function getResourceFromUrl(url: string): string {
   return segments.at(-2) ?? "resource"
 }
 
+function normalizeApiUrl(url: string): string {
+  if (url.startsWith("http://") || url.startsWith("https://")) {
+    return url
+  }
+
+  const base = trimTrailingSlash(API_BASE_URL)
+
+  if (url.startsWith("/")) {
+    return `${base}${url}`
+  }
+
+  return `${base}/${url}`
+}
+
 function trimTrailingSlash(url: string): string {
   return url.replace(/\/+$/, "")
 }
@@ -151,16 +165,21 @@ export async function getFilms(urls: string[]): Promise<Film[]> {
 }
 
 export async function getRelatedEntitiesByUrls(urls: string[]): Promise<RelatedEntity[]> {
-  return Promise.all(
+  const results = await Promise.allSettled(
     urls.map(async (url) => {
-      const data = await getJson<Record<string, unknown>>(url)
+      const requestUrl = normalizeApiUrl(url)
+      const data = await getJson<Record<string, unknown>>(requestUrl)
       const labelValue = data.name ?? data.title ?? url
 
       return {
-        url,
-        resource: getResourceFromUrl(url),
+        url: requestUrl,
+        resource: getResourceFromUrl(requestUrl),
         label: String(labelValue),
       }
     }),
   )
+
+  return results
+    .filter((result): result is PromiseFulfilledResult<RelatedEntity> => result.status === "fulfilled")
+    .map((result) => result.value)
 }
