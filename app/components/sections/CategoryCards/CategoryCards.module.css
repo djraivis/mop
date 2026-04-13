@@ -1,0 +1,77 @@
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: min(100%, 680px);
+}
+
+.heading {
+    margin: 0;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 700;
+    text-align: center;
+    color: #e5e7eb;
+    letter-spacing: -0.02em;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.875rem;
+    width: 100%;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.75rem 1.25rem;
+    background: #111;
+    border: 1px solid #252525;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    opacity: 0;
+    animation: cardIn 0.4s ease forwards;
+    transition: background 0.18s, border-color 0.18s, transform 0.18s;
+}
+
+.card:hover {
+    background: #1c1c1c;
+    border-color: #4b5563;
+    transform: translateY(-3px);
+}
+
+.label {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+.arrow {
+    color: #4b5563;
+    font-size: 1rem;
+    transition: color 0.18s, transform 0.18s;
+}
+
+.card:hover .arrow {
+    color: #9ca3af;
+    transform: translateX(3px);
+}
+
+@media (max-width: 560px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

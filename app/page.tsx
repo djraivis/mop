@@ -1,13 +1,10 @@
-import VehicleCard from "./components/cards/VehicleCard/VehicleCard";
+import CategoryCards from "./components/sections/CategoryCards/CategoryCards";
 import Main from "./components/sections/Main/Main";
-import { getVehicle } from "./lib/api";
 
-export default async function Home() {
-  const vehicle = await getVehicle(6);
-
+export default function Home() {
   return (
-    <Main>
-      <VehicleCard vehicle={vehicle} />
+    <Main lockToViewport>
+      <CategoryCards />
     </Main>
   );
 }

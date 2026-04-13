@@ -1,24 +1,22 @@
+import Link from "next/link";
 import styles from "./VehicleCard.module.css";
+import { getResourceSubtitle } from "../../../lib/getResourceSubtitle";
 import { Vehicle } from "../../../lib/types/vehicle";
 
-function formatDate(date: string) {
-    return new Intl.DateTimeFormat("en-GB", {
-        dateStyle: "medium",
-        timeStyle: "short",
-    }).format(new Date(date));
-}
-
-function getFilmLabel(filmUrl: string) {
-    const filmId = filmUrl.split("/").filter(Boolean).pop();
-
-    return filmId ? `Film ${filmId}` : "Film";
-}
-
-export default function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
+export default function VehicleCard({
+    vehicle,
+    backHref,
+    backLabel,
+}: {
+    vehicle: Vehicle;
+    backHref?: string;
+    backLabel?: string;
+}) {
     return (
         <div className={styles.container}>
+            {backHref && backLabel ? <Link href={backHref} className={styles.backLink}>{backLabel}</Link> : null}
             <h1 className={styles.heading}>{vehicle.name}</h1>
-            <p className={styles.text}>{vehicle.url}</p>
+            <p className={styles.text}>{getResourceSubtitle(vehicle.url)}</p>
 
             <section className={styles.card}>
                 <dl className={styles.metaList}>
@@ -57,32 +55,6 @@ export default function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
                     <div className={styles.metaRow}>
                         <dt>Cargo</dt>
                         <dd>{vehicle.cargo_capacity}</dd>
-                    </div>
-                    <div className={styles.metaRow}>
-                        <dt>Consumables</dt>
-                        <dd>{vehicle.consumables}</dd>
-                    </div>
-                    <div className={styles.metaRow}>
-                        <dt>Films</dt>
-                        <dd>
-                            <ul className={styles.filmList}>
-                                {vehicle.films.map((film) => (
-                                    <li key={film} className={styles.filmItem}>
-                                        <a className={styles.filmLink} href={film} target="_blank" rel="noreferrer">
-                                            {getFilmLabel(film)}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </dd>
-                    </div>
-                    <div className={styles.metaRow}>
-                        <dt>Created</dt>
-                        <dd>{formatDate(vehicle.created)}</dd>
-                    </div>
-                    <div className={styles.metaRow}>
-                        <dt>Edited</dt>
-                        <dd>{formatDate(vehicle.edited)}</dd>
                     </div>
                 </dl>
             </section>

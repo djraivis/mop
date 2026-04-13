@@ -1,0 +1,83 @@
+.card {
+@keyframes termIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding-left: 1.125rem;
+  border-left: 1px solid rgba(0, 255, 140, 0.2);
+  animation: termIn 0.45s ease 0.2s both;
+}
+
+.heading {
+  margin: 0 0 0.875rem;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: rgba(0, 255, 140, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  border-bottom: 1px solid rgba(0, 255, 140, 0.05);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  color: rgba(100, 220, 175, 0.85);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  transition: color 0.12s;
+}
+
+.link::before {
+  content: "›";
+  color: rgba(0, 255, 140, 0.3);
+  flex-shrink: 0;
+}
+
+.link:hover {
+  color: rgba(0, 255, 160, 1);
+}
+
+.link:hover::before {
+  color: rgba(0, 255, 140, 0.7);
+}
+
+.episode {
+  font-size: 0.65rem;
+  color: rgba(0, 255, 140, 0.35);
+  flex-shrink: 0;
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  margin: 0;
+  color: rgba(0, 255, 140, 0.25);
+  font-size: 0.75rem;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-style: italic;
+}

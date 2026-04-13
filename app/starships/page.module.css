@@ -1,0 +1,47 @@
+.heading {
+  margin: 0;
+  font-size: 1.875rem;
+}
+
+.list {
+  width: min(100%, 42rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item {
+  width: 100%;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #2a2a2a;
+  border-radius: 0.4rem;
+  background: #111;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.link:hover {
+  border-color: #555;
+  background: #1a1a1a;
+}
+
+.name {
+  color: #e5e7eb;
+  font-size: 0.95rem;
+}
+
+.meta {
+  flex-shrink: 0;
+  color: #6b7280;
+  font-size: 0.8rem;
+}

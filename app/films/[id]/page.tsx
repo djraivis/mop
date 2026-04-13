@@ -1,0 +1,36 @@
+import DetailsCard from "../../components/cards/DetailsCard/DetailsCard";
+import DetailLayout from "../../components/sections/DetailLayout/DetailLayout";
+import Main from "../../components/sections/Main/Main";
+import { getFilm } from "../../lib/api";
+import { getResourceBackLabel, getResourceListHref, getResourceSubtitle } from "../../lib/getResourceSubtitle";
+
+type FilmPageProps = {
+    params: Promise<{ id: string }>;
+};
+
+export default async function FilmPage({ params }: FilmPageProps) {
+    const { id } = await params;
+    const film = await getFilm(Number(id));
+
+    return (
+        <Main topAlign>
+            <DetailLayout
+                main={
+                    <DetailsCard
+                        title={film.title}
+                        subtitle={getResourceSubtitle(film.url)}
+                        backHref={getResourceListHref(film.url)}
+                        backLabel={getResourceBackLabel(film.url)}
+                        description={film.opening_crawl}
+                        rows={[
+                            { label: "Episode", value: String(film.episode_id) },
+                            { label: "Director", value: film.director },
+                            { label: "Producer", value: film.producer },
+                            { label: "Release Date", value: film.release_date },
+                        ]}
+                    />
+                }
+            />
+        </Main>
+    );
+}

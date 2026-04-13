@@ -1,6 +1,9 @@
-import { getVehicle } from "../../lib/api";
-import Main from "../../components/sections/Main/Main";
+import RelatedFilmsCard from "../../components/cards/RelatedFilmsCard/RelatedFilmsCard";
+import DetailLayout from "../../components/sections/DetailLayout/DetailLayout";
 import VehicleCard from "../../components/cards/VehicleCard/VehicleCard";
+import Main from "../../components/sections/Main/Main";
+import { getVehicle } from "../../lib/api";
+import { getResourceBackLabel, getResourceListHref } from "../../lib/getResourceSubtitle";
 
 type VehiclePageProps = {
     params: Promise<{ id: string }>;
@@ -11,8 +14,17 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
     const vehicle = await getVehicle(Number(id));
 
     return (
-        <Main>
-            <VehicleCard vehicle={vehicle} />
+        <Main topAlign>
+            <DetailLayout
+                main={
+                    <VehicleCard
+                        vehicle={vehicle}
+                        backHref={getResourceListHref(vehicle.url)}
+                        backLabel={getResourceBackLabel(vehicle.url)}
+                    />
+                }
+                aside={<RelatedFilmsCard filmUrls={vehicle.films} />}
+            />
         </Main>
     );
 }
