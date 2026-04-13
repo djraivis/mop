@@ -1,6 +1,6 @@
 import DetailsCard from "../../components/cards/DetailsCard/DetailsCard";
 import DetailLayout from "../../components/sections/DetailLayout/DetailLayout";
-import RelatedFilmsCard from "../../components/cards/RelatedFilmsCard/RelatedFilmsCard";
+import RelatedEntitiesPanel from "../../components/cards/RelatedEntitiesPanel/RelatedEntitiesPanel";
 import Main from "../../components/sections/Main/Main";
 import { getSpeciesById } from "../../lib/api";
 import { getResourceBackLabel, getResourceListHref, getResourceSubtitle } from "../../lib/getResourceSubtitle";
@@ -34,7 +34,15 @@ export default async function SpeciesPage({ params }: SpeciesPageProps) {
                         ]}
                     />
                 }
-                aside={<RelatedFilmsCard filmUrls={species.films} />}
+                aside={
+                    <RelatedEntitiesPanel
+                        groups={[
+                            { title: "Homeworld", urls: species.homeworld ? [species.homeworld] : [] },
+                            { title: "People", urls: species.people },
+                            { title: "Films", urls: species.films },
+                        ]}
+                    />
+                }
             />
         </Main>
     );

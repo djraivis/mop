@@ -1,4 +1,4 @@
-import RelatedFilmsCard from "../../components/cards/RelatedFilmsCard/RelatedFilmsCard";
+import RelatedEntitiesPanel from "../../components/cards/RelatedEntitiesPanel/RelatedEntitiesPanel";
 import DetailLayout from "../../components/sections/DetailLayout/DetailLayout";
 import VehicleCard from "../../components/cards/VehicleCard/VehicleCard";
 import Main from "../../components/sections/Main/Main";
@@ -23,7 +23,7 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
                         backLabel={getResourceBackLabel(vehicle.url)}
                     />
                 }
-                aside={<RelatedFilmsCard filmUrls={vehicle.films} />}
+                aside={<RelatedEntitiesPanel groups={[{ title: "Films", urls: vehicle.films }]} />}
             />
         </Main>
     );

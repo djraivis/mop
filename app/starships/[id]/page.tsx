@@ -1,4 +1,4 @@
-import RelatedFilmsCard from "../../components/cards/RelatedFilmsCard/RelatedFilmsCard";
+import RelatedEntitiesPanel from "../../components/cards/RelatedEntitiesPanel/RelatedEntitiesPanel";
 import DetailLayout from "../../components/sections/DetailLayout/DetailLayout";
 import StarshipCard from "../../components/cards/StarshipCard/StarshipCard";
 import Main from "../../components/sections/Main/Main";
@@ -23,7 +23,7 @@ export default async function StarshipPage({ params }: StarshipPageProps) {
                         backLabel={getResourceBackLabel(starship.url)}
                     />
                 }
-                aside={<RelatedFilmsCard filmUrls={starship.films} />}
+                aside={<RelatedEntitiesPanel groups={[{ title: "Films", urls: starship.films }]} />}
             />
         </Main>
     );

@@ -1,4 +1,5 @@
 import DetailsCard from "../../components/cards/DetailsCard/DetailsCard";
+import RelatedEntitiesPanel from "../../components/cards/RelatedEntitiesPanel/RelatedEntitiesPanel";
 import DetailLayout from "../../components/sections/DetailLayout/DetailLayout";
 import Main from "../../components/sections/Main/Main";
 import { getFilm } from "../../lib/api";
@@ -27,6 +28,17 @@ export default async function FilmPage({ params }: FilmPageProps) {
                             { label: "Director", value: film.director },
                             { label: "Producer", value: film.producer },
                             { label: "Release Date", value: film.release_date },
+                        ]}
+                    />
+                }
+                aside={
+                    <RelatedEntitiesPanel
+                        groups={[
+                            { title: "Characters", urls: film.characters },
+                            { title: "Planets", urls: film.planets },
+                            { title: "Starships", urls: film.starships },
+                            { title: "Vehicles", urls: film.vehicles },
+                            { title: "Species", urls: film.species },
                         ]}
                     />
                 }

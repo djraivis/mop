@@ -1,6 +1,6 @@
 import DetailsCard from "../../components/cards/DetailsCard/DetailsCard";
 import DetailLayout from "../../components/sections/DetailLayout/DetailLayout";
-import RelatedFilmsCard from "../../components/cards/RelatedFilmsCard/RelatedFilmsCard";
+import RelatedEntitiesPanel from "../../components/cards/RelatedEntitiesPanel/RelatedEntitiesPanel";
 import Main from "../../components/sections/Main/Main";
 import { getPlanet } from "../../lib/api";
 import { getResourceBackLabel, getResourceListHref, getResourceSubtitle } from "../../lib/getResourceSubtitle";
@@ -34,7 +34,14 @@ export default async function PlanetPage({ params }: PlanetPageProps) {
                         ]}
                     />
                 }
-                aside={<RelatedFilmsCard filmUrls={planet.films} />}
+                aside={
+                    <RelatedEntitiesPanel
+                        groups={[
+                            { title: "Residents", urls: planet.residents },
+                            { title: "Films", urls: planet.films },
+                        ]}
+                    />
+                }
             />
         </Main>
     );

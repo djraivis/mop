@@ -1,7 +1,6 @@
 import DetailsCard from "../../components/cards/DetailsCard/DetailsCard";
 import DetailLayout from "../../components/sections/DetailLayout/DetailLayout";
-import RelatedFilmsCard from "../../components/cards/RelatedFilmsCard/RelatedFilmsCard";
-import RelatedStarshipsCard from "../../components/cards/RelatedStarshipsCard/RelatedStarshipsCard";
+import RelatedEntitiesPanel from "../../components/cards/RelatedEntitiesPanel/RelatedEntitiesPanel";
 import Main from "../../components/sections/Main/Main";
 import { getPerson } from "../../lib/api";
 import { getResourceBackLabel, getResourceListHref, getResourceSubtitle } from "../../lib/getResourceSubtitle";
@@ -35,10 +34,15 @@ export default async function PersonPage({ params }: PersonPageProps) {
                     />
                 }
                 aside={
-                    <>
-                        <RelatedFilmsCard filmUrls={person.films} />
-                        <RelatedStarshipsCard starshipUrls={person.starships} />
-                    </>
+                    <RelatedEntitiesPanel
+                        groups={[
+                            { title: "Homeworld", urls: person.homeworld ? [person.homeworld] : [] },
+                            { title: "Films", urls: person.films },
+                            { title: "Species", urls: person.species },
+                            { title: "Vehicles", urls: person.vehicles },
+                            { title: "Starships", urls: person.starships },
+                        ]}
+                    />
                 }
             />
         </Main>

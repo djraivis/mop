@@ -15,6 +15,12 @@ type ApiIndex = {
   starships: string
 }
 
+type RelatedEntity = {
+  url: string
+  resource: string
+  label: string
+}
+
 let apiIndexPromise: Promise<ApiIndex> | null = null
 
 type ApiResourceKey = keyof ApiIndex
@@ -25,6 +31,11 @@ async function getJson<T>(url: string): Promise<T> {
   })
 
   return response.json()
+}
+
+function getResourceFromUrl(url: string): string {
+  const segments = url.split("/").filter(Boolean)
+  return segments.at(-2) ?? "resource"
 }
 
 function trimTrailingSlash(url: string): string {
@@ -42,6 +53,17 @@ async function getApiIndex(): Promise<ApiIndex> {
 async function getResourceUrl(resource: ApiResourceKey): Promise<string> {
   const apiIndex = await getApiIndex()
   return trimTrailingSlash(apiIndex[resource])
+}
+
+async function getResourcesByUrls<T>(resource: ApiResourceKey, urls: string[]): Promise<T[]> {
+  const resourceBaseUrl = await getResourceUrl(resource)
+
+  return Promise.all(
+    urls.map((url) => {
+      const resourceUrl = url.startsWith("http") ? url : `${resourceBaseUrl}/${url}`
+      return getJson<T>(resourceUrl)
+    }),
+  )
 }
 
 export async function getVehicle(id: number): Promise<Vehicle> {
@@ -70,14 +92,7 @@ export async function getStarships(): Promise<Starship[]> {
 }
 
 export async function getStarshipsByUrls(urls: string[]): Promise<Starship[]> {
-  const starshipsBaseUrl = await getResourceUrl("starships")
-
-  return Promise.all(
-    urls.map((url) => {
-      const starshipUrl = url.startsWith("http") ? url : `${starshipsBaseUrl}/${url}`
-      return getJson<Starship>(starshipUrl)
-    }),
-  )
+  return getResourcesByUrls<Starship>("starships", urls)
 }
 
 export async function getAllFilms(): Promise<Film[]> {
@@ -115,13 +130,37 @@ export async function getSpeciesById(id: number): Promise<Species> {
   return getJson<Species>(`${speciesUrl}/${id}`)
 }
 
-export async function getFilms(urls: string[]): Promise<Film[]> {
-  const filmsBaseUrl = await getResourceUrl("films")
+export async function getPeopleByUrls(urls: string[]): Promise<Person[]> {
+  return getResourcesByUrls<Person>("people", urls)
+}
 
+export async function getPlanetsByUrls(urls: string[]): Promise<Planet[]> {
+  return getResourcesByUrls<Planet>("planets", urls)
+}
+
+export async function getVehiclesByUrls(urls: string[]): Promise<Vehicle[]> {
+  return getResourcesByUrls<Vehicle>("vehicles", urls)
+}
+
+export async function getSpeciesByUrls(urls: string[]): Promise<Species[]> {
+  return getResourcesByUrls<Species>("species", urls)
+}
+
+export async function getFilms(urls: string[]): Promise<Film[]> {
+  return getResourcesByUrls<Film>("films", urls)
+}
+
+export async function getRelatedEntitiesByUrls(urls: string[]): Promise<RelatedEntity[]> {
   return Promise.all(
-    urls.map((url) => {
-      const filmUrl = url.startsWith("http") ? url : `${filmsBaseUrl}/${url}`
-      return getJson<Film>(filmUrl)
+    urls.map(async (url) => {
+      const data = await getJson<Record<string, unknown>>(url)
+      const labelValue = data.name ?? data.title ?? url
+
+      return {
+        url,
+        resource: getResourceFromUrl(url),
+        label: String(labelValue),
+      }
     }),
   )
 }

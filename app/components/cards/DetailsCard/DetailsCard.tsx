@@ -23,13 +23,17 @@ export default function DetailsCard({
 }) {
     return (
         <div className={styles.container}>
-            {backHref && backLabel ? <Link href={backHref} className={styles.backLink}>{backLabel}</Link> : null}
+            {backHref && backLabel ? (
+                <nav className={styles.breadcrumb}>
+                    <Link href="/" className={styles.breadcrumbLink}>← All Categories</Link>
+                    <span className={styles.breadcrumbSep}>/</span>
+                    <Link href={backHref} className={styles.breadcrumbLink}>{backLabel}</Link>
+                </nav>
+            ) : null}
             <h1 className={styles.heading}>{title}</h1>
             {subtitle ? <p className={styles.text}>{subtitle}</p> : null}
 
             <section className={styles.card}>
-                {description ? <p className={styles.description}>{description}</p> : null}
-
                 <dl className={styles.metaList}>
                     {rows.map((row) => (
                         <div key={row.label} className={styles.metaRow}>
@@ -37,6 +41,16 @@ export default function DetailsCard({
                             <dd>{row.value}</dd>
                         </div>
                     ))}
+                    {description ? (
+                        <div className={styles.metaRow}>
+                            <dt>Opening Crawl</dt>
+                            <dd className={styles.description}>
+                                {description.split(/\r?\n\r?\n/).map((para, i) => (
+                                    <p key={i}>{para.replace(/\r?\n/g, " ")}</p>
+                                ))}
+                            </dd>
+                        </div>
+                    ) : null}
                 </dl>
             </section>
         </div>
