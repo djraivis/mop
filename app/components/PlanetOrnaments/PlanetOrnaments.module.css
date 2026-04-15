@@ -40,6 +40,65 @@
     }
 }
 
+@keyframes auroraFlow {
+    0% {
+        transform: translate3d(-5%, 0, 0) scale(1);
+        opacity: 0.24;
+    }
+    50% {
+        transform: translate3d(4%, -1.5%, 0) scale(1.05);
+        opacity: 0.34;
+    }
+    100% {
+        transform: translate3d(-3%, 0.5%, 0) scale(1.02);
+        opacity: 0.26;
+    }
+}
+
+.auroraWrap {
+    position: fixed;
+    top: -6vh;
+    left: -8vw;
+    width: 116vw;
+    height: 34vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(14px) saturate(1.08);
+    opacity: 0.52;
+}
+
+.auroraRibbon {
+    position: absolute;
+    width: 70vw;
+    height: 26vh;
+    border-radius: 44% 56% 48% 52% / 54% 44% 56% 46%;
+    mix-blend-mode: screen;
+    animation: auroraFlow 17s ease-in-out infinite;
+}
+
+.auroraA {
+    top: 0;
+    left: 4vw;
+    background: radial-gradient(ellipse at 35% 40%, rgba(126, 255, 214, 0.56) 0%, rgba(126, 255, 214, 0.22) 36%, rgba(126, 255, 214, 0) 70%);
+}
+
+.auroraB {
+    top: 2vh;
+    left: 34vw;
+    background: radial-gradient(ellipse at 46% 34%, rgba(120, 186, 255, 0.48) 0%, rgba(120, 186, 255, 0.2) 34%, rgba(120, 186, 255, 0) 72%);
+    animation-duration: 21s;
+    animation-delay: -6s;
+}
+
+.auroraC {
+    top: 4vh;
+    left: 58vw;
+    background: radial-gradient(ellipse at 44% 42%, rgba(168, 126, 255, 0.38) 0%, rgba(168, 126, 255, 0.16) 30%, rgba(168, 126, 255, 0) 68%);
+    animation-duration: 19s;
+    animation-delay: -10s;
+}
+
 .wrapper {
     position: fixed;
     left: -18px;
@@ -48,8 +107,16 @@
     height: min(44vw, 420px);
     pointer-events: none;
     z-index: 0;
-    opacity: 0.46;
     filter: saturate(1.05) blur(0.2px);
+    transition: opacity 0.55s ease;
+}
+
+.homePlanets {
+    opacity: 0.1;
+}
+
+.nonHomePlanets {
+    opacity: 0.74;
 }
 
 .planet {
@@ -92,16 +159,35 @@
 }
 
 @media (max-width: 820px) {
+    .auroraWrap {
+        top: -4vh;
+        height: 24vh;
+        opacity: 0.42;
+    }
+
+    .auroraRibbon {
+        width: 90vw;
+        height: 18vh;
+    }
+
     .wrapper {
         left: -34px;
         bottom: 1vh;
         width: min(62vw, 360px);
         height: min(58vw, 330px);
-        opacity: 0.34;
+    }
+
+    .homePlanets {
+        opacity: 0.08;
+    }
+
+    .nonHomePlanets {
+        opacity: 0.62;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .auroraRibbon,
     .planetLarge,
     .planetSmall,
     .bodySpin,

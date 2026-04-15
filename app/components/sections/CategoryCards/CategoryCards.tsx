@@ -153,10 +153,11 @@ function PlanetSvg({
                     <stop offset="55%" stopColor={bodyB} />
                     <stop offset="100%" stopColor={bodyC} />
                 </radialGradient>
-                <radialGradient id={`${key}Gloss`} cx="30%" cy="22%" r="62%">
+                <linearGradient id={`${key}Sheen`} x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor={gloss} />
+                    <stop offset="62%" stopColor="rgba(255,255,255,0.16)" />
                     <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-                </radialGradient>
+                </linearGradient>
             </defs>
             <g className={spinClassName} style={{ animationDuration: spinDuration }}>
                 {hasRing && ring && (
@@ -171,7 +172,8 @@ function PlanetSvg({
                     />
                 )}
                 <circle cx="100" cy="100" r="80" fill={`url(#${key}Body)`} />
-                <circle cx="78" cy="72" r="46" fill={`url(#${key}Gloss)`} />
+                <ellipse cx="78" cy="68" rx="58" ry="26" fill={`url(#${key}Sheen)`} transform="rotate(-20 78 68)" />
+                <ellipse cx="122" cy="126" rx="34" ry="14" fill="rgba(255,255,255,0.05)" transform="rotate(-16 122 126)" />
                 <circle cx="100" cy="100" r="80" fill="none" stroke={edge} strokeWidth="1.5" />
             </g>
         </svg>

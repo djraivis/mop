@@ -81,7 +81,7 @@
 /* ─── Planet grid container ────────────────────────────────── */
 .planetGrid {
     position: absolute;
-    inset: 0;
+    inset: 4.5rem 0 0;
 }
 
 /* ─── Individual planet (drift wrapper) ────────────────────── */
