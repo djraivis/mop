@@ -36,8 +36,8 @@ export default async function PersonPage({ params }: PersonPageProps) {
                 aside={
                     <RelatedEntitiesPanel
                         groups={[
-                            { title: "Homeworld", urls: person.homeworld ? [person.homeworld] : [] },
-                            { title: "Films", urls: person.films },
+                            { title: "Homeworld", urls: person.homeworld ? [person.homeworld] : [] }, // Homeworld is a single URL, so we wrap it in an array if it exists
+                            { title: "Films", urls: person.films }, // Films is already an array of URLs, so we can just use it directly
                             { title: "Species", urls: person.species },
                             { title: "Vehicles", urls: person.vehicles },
                             { title: "Starships", urls: person.starships },

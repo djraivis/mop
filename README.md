@@ -1,98 +1,87 @@
-# Next.js Atomic Boilerplate
+# Star Wars Explorer
 
-Beginner-friendly Next.js boilerplate using:
+A personal project built to deepen my understanding of TypeScript and Next.js while enjoying the creative side of building. The app lets you explore Star Wars universe data — people, films, planets, species, starships, and vehicles — fetched from the [SWAPI](https://swapi.info) public API.
 
-- App Router
-- TypeScript
-- CSS Modules
-- Simple section-based component structure
-- Reusable API + types + config layering
+This project has been a meaningful journey for me. It strengthened my understanding of TypeScript and Next.js while allowing me to enjoy the creative side of building. I enjoy exploring how things work behind the scenes — learning, refining, and improving. With a background in music and sport, I bring rhythm, discipline, and creativity into my work. Above all, this project reflects my curiosity, dedication to craft, and where I aim to grow next.
+
+## Features
+
+- Browse all six Star Wars resource categories from the home page
+- List view for each category with paginated or full results
+- Detail view for every resource with a holographic card design
+- Related entities panel — cross-links to films, people, planets, species, starships, and vehicles from each detail page
+- Pointer-driven card tilt effect on desktop (max 5°, mouse-only)
+- Animated starfield background with slow parallax drift
+- Planet ornament scene (aurora horizon + orb) rendered in pure CSS/SVG
+- Back-navigation leave transition: breadcrumb fades, heading slides left
+- Viewport-locked detail layout on desktop — only the related entities panel scrolls
+- Mobile-first responsive layout: detail card stacks above related entities, full-page natural scroll
+- Consistent breadcrumb alignment across home, list, and detail pages
+- Custom scrollbar styling on the related entities panel
 
 ## Tech Stack
 
-- Next.js 16
-- React 19
-- TypeScript
-- ESLint
-- CSS Modules
+- **Next.js 16** — App Router, server components for data fetching
+- **React 19**
+- **TypeScript**
+- **CSS Modules** — all component styles co-located
+- **ESLint**
 
 ## Project Structure
 
 ```text
-.
-├── .env.example
-├── .env.local
-├── .gitignore
-├── README.md
-├── app
-│   ├── components
-│   │   ├── StarField
-│   │   │   ├── StarField.module.css
-│   │   │   └── StarField.tsx
-│   │   ├── cards
-│   │   │   ├── DetailsCard
-│   │   │   ├── RelatedFilmsCard
-│   │   │   ├── RelatedStarshipsCard
-│   │   │   ├── StarshipCard
-│   │   │   └── VehicleCard
-│   │   └── sections
-│   │       ├── CategoryCards
-│   │       ├── CategoryExplorer
-│   │       ├── CategoryList
-│   │       ├── DetailLayout
-│   │       ├── Footer
-│   │       ├── Header
-│   │       └── Main
-│   ├── films
-│   │   ├── [id]
-│   │   │   └── page.tsx
-│   │   └── page.tsx
-│   ├── layout.tsx
-│   ├── lib
-│   │   ├── api.ts
-│   │   ├── config.ts
-│   │   ├── getResourceSubtitle.ts
-│   │   └── types
-│   │       ├── film.ts
-│   │       ├── person.ts
-│   │       ├── planet.ts
-│   │       ├── species.ts
-│   │       ├── starship.ts
-│   │       └── vehicle.ts
-│   ├── page.tsx
-│   ├── people
-│   │   ├── [id]
-│   │   │   └── page.tsx
-│   │   └── page.tsx
-│   ├── planets
-│   │   ├── [id]
-│   │   │   └── page.tsx
-│   │   └── page.tsx
-│   ├── species
-│   │   ├── [id]
-│   │   │   └── page.tsx
-│   │   └── page.tsx
-│   ├── starships
-│   │   ├── [id]
-│   │   │   └── page.tsx
-│   │   ├── page.module.css
-│   │   └── page.tsx
-│   ├── styles
-│   │   └── globals.css
-│   └── vehicles
-│       ├── [id]
-│       │   └── page.tsx
-│       └── page.tsx
-├── eslint.config.mjs
-├── next-env.d.ts
-├── next.config.ts
-├── package-lock.json
-├── package.json
-├── postcss.config.mjs
-├── public
-│   └── favicon.ico
-└── tsconfig.json
+app/
+├── components/
+│   ├── PlanetOrnaments/     # CSS/SVG planet scene with aurora horizon
+│   ├── StarField/           # Animated starfield background
+│   ├── cards/
+│   │   ├── DetailsCard/     # Holographic detail card with tilt effect
+│   │   ├── RelatedEntitiesPanel/  # Scrollable cross-linked related resources
+│   │   ├── FilmRelatedEntities/
+│   │   ├── RelatedFilmsCard/
+│   │   ├── RelatedStarshipsCard/
+│   │   ├── StarshipCard/
+│   │   └── VehicleCard/
+│   └── sections/
+│       ├── CategoryCards/   # Home page resource grid
+│       ├── CategoryExplorer/
+│       ├── CategoryList/    # Per-category list view
+│       ├── DetailLayout/    # Split layout: sticky card + scrollable aside
+│       ├── Footer/
+│       ├── Header/
+│       └── Main/            # Page wrapper with viewport-lock support
+├── films/[id]/              # Film detail page
+├── people/[id]/             # Person detail page
+├── planets/[id]/            # Planet detail page
+├── species/[id]/            # Species detail page
+├── starships/[id]/          # Starship detail page
+├── vehicles/[id]/           # Vehicle detail page
+├── lib/
+│   ├── api.ts               # Cached fetch helpers for all SWAPI resources
+│   ├── config.ts            # API base URL + cache mode constants
+│   ├── tilt.ts              # Pointer-driven tilt handlers (CSS variables)
+│   └── types/               # TypeScript interfaces for all 6 resource types
+└── styles/
+    └── globals.css          # CSS custom properties, resets, global tokens
 ```
+
+## Routes
+
+| Route             | Description                                         |
+| ----------------- | --------------------------------------------------- |
+| `/`               | Home — category grid with "About this project" note |
+| `/films`          | All films                                           |
+| `/films/[id]`     | Film detail + related resources                     |
+| `/people`         | All people                                          |
+| `/people/[id]`    | Person detail + related resources                   |
+| `/planets`        | All planets                                         |
+| `/planets/[id]`   | Planet detail + related resources                   |
+| `/species`        | All species                                         |
+| `/species/[id]`   | Species detail + related resources                  |
+| `/starships`      | All starships                                       |
+| `/starships/[id]` | Starship detail + related resources                 |
+| `/vehicles`       | All vehicles                                        |
+| `/vehicles/[id]`  | Vehicle detail + related resources                  |
 
 ## Getting Started
 
@@ -114,15 +103,9 @@ cp .env.example .env.local
 npm run dev
 ```
 
-4. Open:
-
-```text
-http://localhost:3000
-```
+4. Open [http://localhost:3000](http://localhost:3000)
 
 ## Environment Variables
-
-Set in `.env.local`:
 
 ```env
 NEXT_PUBLIC_API_URL=https://swapi.info/api
@@ -131,138 +114,19 @@ NEXT_PUBLIC_CACHE_MODE=no-store
 
 ## Available Scripts
 
-- `npm run dev` - start development server
-- `npm run build` - production build
-- `npm run start` - run production server
-- `npm run lint` - run ESLint
+- `npm run dev` — start development server
+- `npm run build` — production build
+- `npm run start` — run production server
+- `npm run lint` — run ESLint
 
-## Routes
+## Design Notes
 
-- `/` - Home page, renders a vehicle card
-- `/vehicles/[id]` - Dynamic vehicle page (example: `/vehicles/4`)
+- **Depth layers**: StarField at `z-index: -2`, planet scene at `z-index: -1`, UI at `z-index: 1`
+- **Tilt effect**: pointer position mapped to CSS `--tilt-x` / `--tilt-y` variables, applied as a perspective transform on the detail card. Mouse-only (no touch). See `TILT-EFFECT-README.md` for full implementation guide.
+- **Viewport lock**: detail pages use `lockToViewport` on `<Main>` so only the related entities panel scrolls on desktop
+- **Mobile breakpoint**: 820px — layout switches to natural full-page scroll with stacked card + panel
+- **Leave transition**: clicking the breadcrumb back-link triggers an `isLeaving` state; breadcrumb fades and heading slides 6px left before navigation fires (170ms delay)
 
-## Design Rules in This Boilerplate
+## Data Source
 
-- Keep presentational UI in components
-- Keep API logic in `app/lib/api.ts`
-- Keep constants in `app/lib/config.ts`
-- Keep shared types in `app/lib/types/`
-- Keep each styled component co-located with its CSS module
-
-## Why This Boilerplate
-
-- Easy to understand for beginners
-- Scales cleanly as features grow
-- Encourages reusable, testable components
-- Keeps concerns separated from day one
-
-## How To Add A New Feature
-
-1. Define or extend types in `app/lib/types/`.
-2. Add API function(s) in `app/lib/api.ts`.
-3. Add reusable UI building blocks in `app/components/sections/`.
-
-4. Compose feature UI in a route page (`app/page.tsx` or `app/your-route/page.tsx`).
-5. Add or update CSS Modules next to each component.
-6. Run `npm run lint` and verify the route in the browser.
-
-Quick checklist:
-
-- Type added/updated
-- API call added
-- UI component(s) created
-- Route wired
-- Styles added
-- Lint passes
-
-## Example: Add A Starship Card
-
-1. Add a new type file:
-
-- `app/lib/types/starship.ts`
-
-2. Add an API helper in `app/lib/api.ts`:
-
-```ts
-export async function getStarship(id: number): Promise<Starship> {
-  const response = await fetch(`${API_BASE_URL}/starships/${id}`, {
-    cache: FETCH_CACHE,
-  })
-  return response.json()
-}
-```
-
-3. Create UI components:
-
-- `app/components/cards/StarshipCard.tsx`
-- optional helper components if needed
-
-4. Add route page:
-
-- `app/starships/[id]/page.tsx`
-
-5. Wire the route page:
-
-```tsx
-import { getStarship } from "../../lib/api"
-import StarshipCard from "../../components/cards/StarshipCard"
-
-type StarshipPageProps = {
-  params: Promise<{ id: string }>
-}
-
-export default async function StarshipPage({ params }: StarshipPageProps) {
-  const { id } = await params
-  const starship = await getStarship(Number(id))
-
-  return <StarshipCard starship={starship} />
-}
-```
-
-6. Run `npm run lint` and test:
-
-- `/starships/9`
-
-## Example: Add A Starships List Page
-
-1. Add a list API helper in `app/lib/api.ts`:
-
-```ts
-export async function getStarships(): Promise<Starship[]> {
-  const response = await fetch(`${API_BASE_URL}/starships`, {
-    cache: FETCH_CACHE,
-  })
-  return response.json()
-}
-```
-
-2. Add a list route page:
-
-- `app/starships/page.tsx`
-
-3. Wire the list page:
-
-```tsx
-import { getStarships } from "../lib/api"
-import StarshipCard from "../components/cards/StarshipCard"
-
-export default async function StarshipsPage() {
-  const starships = await getStarships()
-
-  return (
-    <div>
-      {starships.map((starship) => (
-        <StarshipCard key={starship.name} starship={starship} />
-      ))}
-    </div>
-  )
-}
-```
-
-4. Optional next step:
-
-- Create a dedicated `StarshipList` section to keep page files thin.
-
-5. Run `npm run lint` and test:
-
-- `/starships`
+All data comes from the public [SWAPI](https://swapi.info/api) — no API key required.
