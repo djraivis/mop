@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { tiltHandlers } from "../../../lib/tilt";
 import styles from "./DetailsCard.module.css";
 
@@ -24,14 +26,37 @@ export default function DetailsCard({
     backHref?: string;
     backLabel?: string;
 }) {
+    const router = useRouter();
+    const [isLeaving, setIsLeaving] = useState(false);
+
+    function handleBackClick(event: React.MouseEvent<HTMLAnchorElement>) {
+        if (!backHref || isLeaving) {
+            return;
+        }
+
+        event.preventDefault();
+        setIsLeaving(true);
+
+        window.setTimeout(() => {
+            router.push(backHref);
+        }, 620);
+    }
+
     return (
         <div className={styles.container}>
-            <div className={styles.topBar}>
+            <div className={`${styles.topBar} ${isLeaving ? styles.topBarLeaving : ""}`}>
                 {backHref && backLabel ? (
                     <nav className={styles.breadcrumb}>
                         <Link href="/" className={styles.breadcrumbLink}>← All Categories</Link>
-                        <span className={styles.breadcrumbSep}>/</span>
-                        <Link href={backHref} className={styles.breadcrumbLink}>{backLabel}</Link>
+                        <span className={`${styles.breadcrumbSep} ${styles.breadcrumbSepBack} ${isLeaving ? styles.breadcrumbSepBackLeaving : ""}`}>/</span>
+                        <Link
+                            href={backHref}
+                            className={`${styles.breadcrumbLink} ${styles.breadcrumbBackLink} ${isLeaving ? styles.breadcrumbBackLeaving : ""}`}
+                            onClick={handleBackClick}
+                            aria-disabled={isLeaving}
+                        >
+                            {backLabel}
+                        </Link>
                     </nav>
                 ) : null}
                 <h1 className={styles.heading}>{title}</h1>

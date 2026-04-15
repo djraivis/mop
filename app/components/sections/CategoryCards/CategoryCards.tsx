@@ -191,14 +191,18 @@ export default function CategoryCards() {
                     </p>
                 </div>
                 <div className={styles.planetGrid}>
-                    {CATEGORIES.map((cat) => (
+                    {CATEGORIES.map((cat, i) => (
                         <div
                             key={cat.key}
                             className={`${styles.planetOuter} ${styles[cat.driftClass]}`}
                             data-key={cat.key}
                             style={cat.pos}
                         >
-                            <Link href={cat.href} className={styles.planetLink}>
+                            <Link
+                                href={cat.href}
+                                className={styles.planetLink}
+                                style={{ animationDelay: `${i * 0.18}s` }}
+                            >
                                 <PlanetSvg
                                     cfg={cat}
                                     svgClassName={styles.planetSvg}

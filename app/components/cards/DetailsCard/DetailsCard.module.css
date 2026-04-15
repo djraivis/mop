@@ -15,6 +15,11 @@
   gap: 0.6rem 1.25rem;
   flex-wrap: wrap;
   margin-bottom: 0.25rem;
+  transition: gap 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.topBarLeaving {
+  gap: 0.6rem 0.8rem;
 }
 
 .breadcrumb {
@@ -44,6 +49,26 @@
   user-select: none;
 }
 
+.breadcrumbBackLink,
+.breadcrumbSepBack {
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              max-width 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              margin 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: left center;
+}
+
+.breadcrumbBackLeaving,
+.breadcrumbSepBackLeaving {
+  opacity: 0;
+  transform: translateX(-8px);
+  max-width: 0;
+  margin-left: 0;
+  margin-right: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .heading {
   margin: 0;
   font-size: clamp(1.25rem, 3vw, 1.875rem);
@@ -51,6 +76,11 @@
   color: var(--holo-title);
   letter-spacing: -0.01em;
   line-height: 1.1;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.topBarLeaving .heading {
+  transform: translateX(-10px);
 }
 
 .text {

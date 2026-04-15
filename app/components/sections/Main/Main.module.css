@@ -1,3 +1,16 @@
+@keyframes pageEnterSoft {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.995);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
 .main {
   min-height: 100vh;
   box-sizing: border-box;
@@ -9,6 +22,7 @@
   padding: 2rem;
   position: relative;
   z-index: 1;
+  animation: pageEnterSoft 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .frame {
@@ -88,4 +102,11 @@
 .locked {
   height: 100vh;
   overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main {
+    animation: none;
+    filter: none;
+  }
 }

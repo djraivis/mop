@@ -61,7 +61,7 @@
 }
 
 .link {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
   gap: 0.5rem;
   padding: 0.35rem 0;
@@ -69,7 +69,8 @@
   text-decoration: none;
   font-size: 0.8rem;
   font-family: var(--font-geist-mono), "Courier New", monospace;
-  transition: color 0.12s;
+  transform-origin: left center;
+  transition: color 0.24s ease, transform 620ms cubic-bezier(0.16, 0.84, 0.24, 1);
 }
 
 .link::before {
@@ -84,6 +85,23 @@
 
 .link:hover::before {
   color: rgba(var(--entity-rgb), 0.7);
+}
+
+.item:hover .link,
+.item:focus-within .link {
+  transform: scale(1.34) translateX(14px);
+}
+
+.link:focus-visible {
+  outline: 1px solid rgba(var(--entity-rgb), 0.7);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: color 0.12s;
+    transform: none !important;
+  }
 }
 
 .empty {

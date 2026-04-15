@@ -24,6 +24,17 @@
     50%       { transform: translate3d(-12px, -14px, 0); }
 }
 
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* ─── Body spin ────────────────────────────────────────────── */
 @keyframes rotateSlow {
     from { transform: rotate(0deg); }
@@ -81,7 +92,7 @@
 /* ─── Planet grid container ────────────────────────────────── */
 .planetGrid {
     position: absolute;
-    inset: 4.5rem 0 0;
+    inset: 7rem 0 0;
 }
 
 /* ─── Individual planet (drift wrapper) ────────────────────── */
@@ -113,6 +124,8 @@
     gap: 0.5rem;
     text-decoration: none;
     cursor: pointer;
+    opacity: 0;
+    animation: cardIn 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
 /* ─── Planet SVG ───────────────────────────────────────────── */
@@ -163,7 +176,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 1.5rem;
+        gap: 2.2rem;
     }
 
     .titleArea {
